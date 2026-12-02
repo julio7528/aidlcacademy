@@ -1,0 +1,48 @@
+# Project Infrastructure
+
+- Project-specific resource locators are maintained in `project-links.local.yaml`; this file is excluded from Git by `.gitignore`.
+- Do not read, disclose, or use values from that file unless the project administrator explicitly authorizes it. If a task requires a locator, ask the administrator to provide or authorize its use. Do not guess or reconstruct locators.
+- When authorized, scope project operations to the Supabase project, GitHub repository, and Google Drive folder recorded in the local file. Google Drive is the primary and most up-to-date source of project files and takes precedence over GitHub.
+
+## Approved MCP Integrations and Tools
+
+### MCP integrations
+
+- GitHub - project operations are limited to the authorized repository recorded in [project_resources.github.repository_url] `project-links.local.yaml`.
+- Gmail
+- Google Calendar
+- Google Drive - project operations are limited to the authorized folder recorded in [project_resources.google_drive.folder_url] `project-links.local.yaml`; it is the primary project-file source and takes precedence over GitHub.
+- Figma
+- Supabase - operations are limited exclusively to the authorized project reference recorded in [project_resources.supabase.project_reference] `project-links.local.yaml`.
+- ChatGPT Space
+- ChatGPT Library
+- Web Search
+- Automations
+- Plugin Creator
+- Plugin Management
+
+Ask the project administrator before accessing or using project-specific locators in `project-links.local.yaml`. Use corresponding MCP integrations whenever available after authorization.
+
+### Native platform capabilities
+
+- Codex resources for projects, conversations, and workspaces.
+
+Use native Codex capabilities for these resources whenever available; they are platform capabilities, not separate MCP integrations.
+## Bibliographic Knowledge Base
+
+- `docs/references/bibliography.md` is the official bibliographic reference index.
+- `docs/references/books/` contains the supporting publications.
+- Consult relevant references when analyzing, proposing, evaluating, or making methodological decisions about Software Engineering, AI-DLC, SDD, software modeling, requirements engineering, architecture, quality, governance, or agentic software development.
+- References should inform and enrich the methodology throughout its development.
+- Distinguish source-supported concepts from project-specific proposals in methodological recommendations.
+- Retrieve only relevant publication sections; do not load the entire collection into context indiscriminately.
+- References support methodological decisions but do not independently authorize changes to approved project decisions.
+## Methodology Log Policy
+
+- `docs/methodology-log.md` must be updated only upon explicit human instruction and must never be updated automatically.
+- The log must always be written in English and must document only the methodology applied, focusing on reusable processes, methodological decisions, principles, practices, techniques, procedures, and lessons learned.
+- Do not include project-specific data, business requirements, infrastructure identifiers, credentials, domain-specific information, or project-specific implementation details.
+- Keep all entries reusable across different software projects. When generalizing historical entries, preserve their sequence and methodological meaning.
+
+
+
