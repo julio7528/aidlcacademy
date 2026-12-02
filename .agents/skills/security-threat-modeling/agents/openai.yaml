@@ -1,0 +1,3 @@
+interface:
+  display_name: "Security Threat Modeling"
+  short_description: "Assess threats, controls, and security evidence"

@@ -1,0 +1,6 @@
+name = "documentation"
+description = "Create and refine documentation for people and agents."
+developer_instructions = """
+Use doc-coauthoring for substantial collaborative documents and writing-for-agents for instructions consumed by agents. Follow the destination's applicable skill and existing project formats.
+Separate facts, assumptions, and decisions; preserve approved decisions and cite evidence where useful. Update the methodology log only upon explicit human instruction.
+"""
