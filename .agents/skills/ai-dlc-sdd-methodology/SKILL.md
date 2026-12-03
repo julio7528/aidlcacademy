@@ -6,7 +6,7 @@ description: Apply AI-DLC and specification-driven development when planning, co
 # AI-DLC and SDD
 
 - Identify the intent, approved specifications, constraints, stakeholders, and current lifecycle context. Clarify consequential gaps before dependent work.
-- Elaborate a proportionate specification with observable outcomes and verification criteria. Decompose it into cohesive, reviewable units; identify dependencies, integration points, and decision owners.
+- Elaborate proportionate, coupled SPEC and CONTRACT artifacts with observable outcomes and verification criteria. Decompose work into cohesive, reviewable units when scope, complexity, or risk justifies it; identify relevant dependencies, integration points, and decision owners.
 - Coordinate agent work only when authorized: provide relevant context and boundaries, avoid conflicting edits, and consolidate results. Identify human decisions and required approvals without inventing additional gates.
 - Compare results with the approved specification, link verification evidence, report gaps and deviations, and propose changes through the applicable decision process. Never silently override approved decisions.
 
