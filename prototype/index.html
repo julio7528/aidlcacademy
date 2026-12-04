@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Cadastro de Clientes CJ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="landing">
+    <header class="landing-header">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">CJ</span><span>Cadastro de Clientes CJ</span></a>
+      <nav class="landing-nav" aria-label="Navegação principal"><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a></nav>
+      <button class="button button-outline" type="button" data-open-login>Entrar</button>
+    </header>
+    <main id="inicio">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="edition"><span></span> Uma revolução no cadastro de clientes</div>
+          <h1 id="hero-title">Dê adeus aos formulários manuais.</h1>
+          <p>Cadastre, encontre e atualize pessoas e empresas pelo chat. O assistente organiza o registro e pergunta só o que falta.</p>
+          <button class="button button-primary hero-cta" type="button" data-open-login>Acessar demonstração <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-art">
+          <div class="hero-example">
+            <div class="example-heading"><span class="assistant-mark" aria-hidden="true">✦</span><div><strong>Assistente de clientes</strong><small>Exemplo de conversa</small></div></div>
+            <p class="example-user">Cadastre a Lia Monteiro. Ela mora em Recife.</p>
+            <p class="example-assistant">A Lia é pessoa física ou representa uma empresa?</p>
+            <p class="example-user">Pessoa física.</p>
+            <p class="example-assistant">Qual é o CPF fictício da Lia?</p>
+          </div>
+        </div>
+      </section>
+      <section id="como-funciona" class="landing-section" aria-labelledby="steps-title">
+        <h2 id="steps-title">Do pedido ao registro, em uma conversa</h2>
+        <ol class="landing-steps">
+          <li><h3>Conte o que você precisa</h3><p>Escreva como falaria com alguém. Comece com o que você já sabe sobre o cliente.</p></li>
+          <li><h3>Complete o que falta</h3><p>O assistente usa o que você já disse e faz perguntas para preencher as lacunas.</p></li>
+          <li><h3>Confira o resultado no chat</h3><p>Veja os dados organizados na mesma conversa depois de cadastrar ou editar.</p></li>
+        </ol>
+      </section>
+      <section id="recursos" class="capabilities" aria-labelledby="capabilities-title">
+        <div class="landing-section">
+          <h2 id="capabilities-title">Sua base de clientes, à distância de uma pergunta</h2>
+          <div class="capability-list">
+            <article><h3>Cadastre PF e PJ</h3><p>Informe o CEP e o assistente busca o endereço. Complete com número e complemento, quando houver.</p></article>
+            <article><h3>Encontre registros</h3><p>Busque por nome, cidade, tipo ou documento e veja os resultados no chat.</p></article>
+            <article><h3>Edite ou exclua</h3><p>Descreva a mudança. Se houver clientes com nomes parecidos, indique qual registro deve ser alterado.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="landing-section landing-invitation" aria-labelledby="invite-title">
+        <div><h2 id="invite-title">Experimente com dados fictícios</h2><p>Entre na demonstração e configure sua chave DeepSeek para começar a conversar.</p></div>
+        <button class="button button-primary" type="button" data-open-login>Acessar demonstração <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+    <footer class="landing-footer"><span>Cadastro de Clientes CJ</span><span>Ambiente experimental. Use somente dados fictícios.</span></footer>
+  </div>
+
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <button id="close-login" class="close-button" type="button" aria-label="Fechar acesso">×</button>
+      <span class="brand-mark" aria-hidden="true">CJ</span>
+      <h2 id="login-title">Acesso à demonstração</h2>
+      <p class="muted">Use as credenciais fictícias para acessar o protótipo local.</p>
+      <label for="login-user">Usuário</label>
+      <input id="login-user" type="text" value="demo" autocomplete="off" autocapitalize="none" required>
+      <label for="login-password">Senha</label>
+      <input id="login-password" type="password" autocomplete="off" placeholder="cj-demo" required>
+      <p class="demo-credentials">Credenciais fictícias <strong>demo / cj-demo</strong></p>
+      <p id="login-error" class="inline-error" role="alert" hidden></p>
+      <button class="button button-primary" type="submit">Entrar no protótipo</button>
+    </form>
+  </dialog>
+
+  <div id="workspace" class="workspace" hidden>
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CJ</span><span>Cadastro de Clientes CJ</span></div>
+      <div class="app-header-actions">
+        <button id="open-config" type="button" class="button button-outline">Configurações</button>
+        <button id="logout" type="button" class="button button-outline">Sair</button>
+      </div>
+    </header>
+    <aside class="sidebar" aria-label="Navegação da área logada">
+      <button id="new-chat" type="button" class="button button-primary"><span aria-hidden="true">＋</span> Nova conversa</button>
+      <nav class="workspace-nav" aria-label="Área de trabalho">
+        <button id="open-chat" type="button" class="button button-outline" aria-controls="chat-panel" aria-pressed="true">Chat</button>
+        <button id="open-report" type="button" class="button button-outline" aria-controls="report-panel" aria-pressed="false">Relatório</button>
+      </nav>
+      <div class="sidebar-data">
+        <h2>Base de demonstração</h2>
+        <dl class="record-counts">
+          <div><dt>Clientes</dt><dd id="count-total">0</dd></div>
+          <div><dt>Pessoas físicas</dt><dd id="count-pf">0</dd></div>
+          <div><dt>Pessoas jurídicas</dt><dd id="count-pj">0</dd></div>
+        </dl>
+      </div>
+      <div class="sidebar-footer">
+        <p>Use somente dados fictícios.</p>
+        <button id="reset-data" type="button" class="button button-outline">Restaurar dados</button>
+      </div>
+    </aside>
+    <main id="chat-panel" class="chat-panel" aria-label="Assistente de clientes">
+      <div class="chat-heading">
+        <div><h1>Assistente de clientes</h1><p id="conversation-status">Nova conversa</p></div>
+        <span class="app-mode"><span></span><span id="agent-status">DeepSeek</span></span>
+      </div>
+      <div id="chat-scroll" class="chat-scroll">
+        <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+          <span class="assistant-mark welcome-mark" aria-hidden="true">✦</span>
+          <h2 id="welcome-title">Como posso ajudar?</h2>
+          <p>Gerencie seus clientes pelo chat. Escolha um comando ou escreva o que você quer fazer.</p>
+          <div id="suggestions" class="suggestions">
+            <button type="button" data-command="Cadastrar cliente"><strong>Cadastrar cliente</strong><small>Iniciar um cadastro PF ou PJ</small></button>
+            <button type="button" data-command="Liste todos os clientes"><strong>Listar clientes</strong><small>Ver a base de demonstração</small></button>
+            <button type="button" data-command="Mostre os clientes de São Paulo"><strong>Buscar por cidade</strong><small>Explorar os clientes de São Paulo</small></button>
+            <button type="button" data-command="Ajuda"><strong>Ver comandos</strong><small>Exemplos de busca, edição e exclusão</small></button>
+          </div>
+        </section>
+        <div id="messages" class="messages" role="log" aria-label="Histórico da conversa"></div>
+        <div id="typing" class="typing" role="status" hidden><span class="assistant-mark" aria-hidden="true">✦</span><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Assistente processando</span></div>
+      </div>
+      <div class="composer-area">
+        <form id="composer" class="composer">
+          <label class="sr-only" for="command">Mensagem para o assistente</label>
+          <textarea id="command" rows="1" maxlength="600" placeholder="Ex.: Liste apenas pessoas jurídicas"></textarea>
+          <button id="send" type="submit" class="button button-primary send-button" aria-label="Enviar mensagem">↑</button>
+        </form>
+        <p class="composer-hint">O chat envia mensagens e resultados ao DeepSeek. Use dados fictícios.</p>
+      </div>
+    </main>
+    <main id="report-panel" class="report-panel" aria-labelledby="report-title" hidden>
+      <header class="chat-heading"><h1 id="report-title" tabindex="-1">Relatório de cadastros</h1></header>
+      <div class="report-scroll">
+        <form id="report-filters" class="report-filters">
+          <label>Nome <input name="name" type="search" placeholder="Ex.: João" maxlength="100"></label>
+          <label>Tipo <select name="type"><option value="">Todos</option><option value="PF">Pessoa física</option><option value="PJ">Pessoa jurídica</option></select></label>
+          <label>Cidade <input name="city" type="search" placeholder="Ex.: São Paulo" maxlength="100"></label>
+          <label>CPF ou CNPJ <input name="document" type="search" inputmode="numeric" placeholder="Documento completo" maxlength="20"></label>
+          <div class="report-filter-actions">
+            <button type="submit" class="button button-primary">Filtrar</button>
+            <button id="clear-filters" type="button" class="button button-outline">Limpar filtros</button>
+          </div>
+        </form>
+        <p id="report-notice" class="operation-notice" role="status" hidden></p>
+        <p id="report-summary" class="report-summary" role="status"></p>
+        <div id="report-rows"></div>
+        <div id="report-pagination" class="report-pagination" hidden>
+          <button id="report-prev" type="button" class="button button-outline">Anterior</button>
+          <span id="report-page"></span>
+          <button id="report-next" type="button" class="button button-outline">Próxima</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" class="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <button id="close-editor" class="close-button" type="button" aria-label="Fechar edição">×</button>
+      <h2 id="edit-title">Editar cadastro</h2>
+      <p id="edit-record" class="muted"></p>
+      <fieldset class="editor-fields">
+        <legend>Dados do cliente</legend>
+        <label class="wide-field">Nome ou razão social <input name="name" maxlength="140" required></label>
+        <label>Tipo <select name="type" required><option value="PF">Pessoa física</option><option value="PJ">Pessoa jurídica</option></select></label>
+        <label>CPF ou CNPJ <input name="document" inputmode="numeric" maxlength="20" required></label>
+        <label>Telefone <input name="phone" type="tel" maxlength="22"></label>
+        <label>E-mail <input name="email" type="email" maxlength="140"></label>
+      </fieldset>
+      <fieldset class="editor-fields">
+        <legend>Endereço</legend>
+        <div class="cep-row wide-field">
+          <label>CEP <input name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
+          <button id="edit-lookup" type="button" class="button button-outline">Buscar CEP</button>
+        </div>
+        <p id="edit-cep-status" class="muted wide-field" role="status"></p>
+        <label>Cidade <input name="city" maxlength="140" required></label>
+        <label>UF <input name="state" readonly></label>
+        <label class="wide-field">Logradouro <input name="street" maxlength="140"></label>
+        <label>Bairro <input name="neighborhood" maxlength="140"></label>
+        <label>Número <input name="number" maxlength="140"></label>
+        <label class="wide-field">Complemento <input name="complement" maxlength="140"></label>
+      </fieldset>
+      <p id="edit-error" class="inline-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-editor" type="button" class="button button-outline">Cancelar</button>
+        <button id="save-editor" type="submit" class="button button-primary">Salvar alterações</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="config-dialog" aria-labelledby="config-title">
+    <form id="config-form">
+      <button id="close-config" class="close-button" type="button" aria-label="Fechar configurações">×</button>
+      <h2 id="config-title">Configurações do DeepSeek</h2>
+      <p class="muted">A chave é guardada no JSON local. As chamadas ao DeepSeek usam a sua conta. Use somente dados fictícios no chat.</p>
+      <p id="config-status" class="demo-credentials"></p>
+      <label for="api-key">Chave da API</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" maxlength="240" placeholder="Cole a chave para salvar ou substituir">
+      <p id="config-feedback" role="status" class="inline-error" hidden></p>
+      <div class="dialog-actions">
+        <button id="remove-key" type="button" class="button button-outline">Remover chave</button>
+        <button id="save-key" type="submit" class="button button-primary">Salvar chave</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <form method="dialog">
+      <h2 id="reset-title">Restaurar dados de demonstração?</h2>
+      <p>Os registros fictícios originais substituirão os dados alterados neste navegador.</p>
+      <div class="dialog-actions">
+        <button class="button button-outline" value="cancel" autofocus>Cancelar</button>
+        <button class="button button-primary" value="restore">Restaurar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
