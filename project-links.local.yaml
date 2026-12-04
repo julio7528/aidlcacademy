@@ -1,0 +1,9 @@
+project_resources:
+  supabase:
+    project_reference: "vatpwwnlwsdjurkfhqso"
+  github:
+    repository_url: "https://github.com/julio7528/aidlcacademy"
+  google_drive:
+    folder_url: "https://drive.google.com/open?id=1qtsDEIjxIY2114kVrgAVDsC6uOYmIxdv"
+    role: "primary and most up-to-date source of project files"
+    precedence: "takes precedence over GitHub"

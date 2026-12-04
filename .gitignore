@@ -1,5 +1,0 @@
-/docs/references/books/*.pdf
-/docs/references/books/*.epub
-/docs/references/books/**/*.pdf
-/docs/references/books/**/*.epub
-/project-links.local.yaml
